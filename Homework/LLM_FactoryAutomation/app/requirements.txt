@@ -1,21 +1,25 @@
-streamlit>=1.35
-pandas>=2.0
-numpy>=2.0
-tokenizers<1
+# 2026-12-22 정상 동작을 확인한 버전으로 전부 고정 — 미고정 패키지(tensorflow-cpu·pyarrow·tokenizers)의
+# 새 버전이 Streamlit Cloud 재빌드 때 자동 설치되며 앱이 죽은 장애 재발 방지. 올릴 때는 로컬에서 먼저 확인.
+streamlit==1.69.0
+pandas==3.1.2
+numpy==2.4.6
+tokenizers==0.23.3
+pyarrow==26.0.1
+onnxruntime==1.32.0
 scikit-learn==1.7.2
-tensorflow-cpu
-matplotlib>=3.7
-seaborn>=0.13
-plotly>=5.18
-joblib>=1.3
-faiss-cpu
-langchain
-langchain-community
-langchain-text-splitters
-chromadb
+tensorflow-cpu==2.22.1
+matplotlib==3.11.2
+seaborn==0.13.2
+plotly==7.2.0
+joblib==1.6.0
+faiss-cpu==1.16.1
+langchain==1.7.1
+langchain-community==0.4.2
+langchain-text-splitters==1.2.0
+chromadb==1.5.9
 # sentence-transformers 제거(2026-09-07) — PyTorch가 TensorFlow와 같은 프로세스에서
 # 충돌해 세그폴트를 일으키던 원인. 임베딩은 chromadb 내장 ONNX 런타임으로 대체
 # (src/femto_doc_rag.py _ChromaOnnxEmbeddings 참고) — chromadb가 이미 onnxruntime을
 # 의존성으로 가져오므로 신규 패키지 추가 없음.
-anthropic
-rank_bm25
+anthropic==2.24.0
+rank_bm25==0.2.2
